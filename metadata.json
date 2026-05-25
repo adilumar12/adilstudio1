@@ -1,0 +1,6 @@
+{
+  "name": "Designer Portfolio",
+  "description": "Portfolio website for a Creative Graphic Designer & Vector Artist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

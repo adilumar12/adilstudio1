@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A project inquiry from a client",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Client name" },
+        "email": { "type": "string", "description": "Client email" },
+        "packageCategory": { "type": "string" },
+        "packageName": { "type": "string" },
+        "packagePrice": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "timestamp" },
+        "clientId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] },
+        "estimatedStartDate": { "type": "string", "format": "timestamp" },
+        "deadline": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["name", "email", "packageCategory", "packageName", "packagePrice", "details", "createdAt", "status"]
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["clientId", "clientName", "clientEmail", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["client", "admin"] },
+        "createdAt": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["text", "senderId", "senderRole", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of client project inquiries"
+    },
+    "/chats/{chatId}": {
+      "schema": "ChatThread",
+      "description": "Chat threads between clients and admin."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages inside a chat thread"
+    }
+  }
+}

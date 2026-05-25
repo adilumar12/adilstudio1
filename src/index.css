@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: var(--theme-bg);
+  --color-ink: var(--theme-ink);
+  --color-accent: var(--theme-accent);
+  --color-surface: var(--theme-surface);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+:root {
+  --theme-bg: #FAF9F6;
+  --theme-surface: #FFFFFF;
+  --theme-ink: #1A1A1A;
+  --theme-accent: #dc2626;
+}
+
+.dark {
+  --theme-bg: #111111;
+  --theme-surface: #1C1C1C;
+  --theme-ink: #EAEAEA;
+  --theme-accent: #f87171;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom premium design classes */
+.border-ink {
+  border-color: var(--color-ink);
+}
+
+.grid-line {
+  border-right: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.title-text {
+  font-family: var(--font-serif);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.pill-button {
+  border: 1px solid var(--color-ink);
+  padding: 12px 32px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: transparent;
+  color: var(--color-ink);
+  transition: all 0.3s ease;
+}
+
+.pill-button:hover {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.pill-filled {
+  border: 1px solid var(--color-ink);
+  padding: 12px 32px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  transition: all 0.3s ease;
+}
+
+.pill-filled:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.small-caps {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.horizontal-line {
+  height: 1px;
+  background-color: var(--color-ink);
+}
+
+/* Image reveals */
+.image-mask {
+  overflow: hidden;
+}
+
+.image-mask img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card, .portfolio-card {
+  transition: all 0.3s ease;
+}
+
+.service-card:hover, .portfolio-card:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.portfolio-card:hover .image-mask img {
+  transform: scale(1.05);
+}
+
+.portfolio-card:hover p {
+  opacity: 0.8;
+}

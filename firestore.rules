@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function incoming() { return request.resource.data; }
+    function isAdmin() { 
+      return request.auth != null && request.auth.token.email == 'adilk5630@gmail.com' && request.auth.token.email_verified == true; 
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'packageCategory', 'packageName', 'packagePrice', 'details', 'createdAt']) &&
+        (data.keys().hasAll(['clientId']) ? 
+          data.size() == 8 && data.clientId is string && request.auth != null && data.clientId == request.auth.uid 
+          : data.size() == 7) &&
+        data.name is string && data.name.size() <= 100 && data.name.size() > 0 &&
+        data.email is string && data.email.size() <= 200 && data.email.size() > 0 &&
+        data.packageCategory is string && data.packageCategory.size() <= 100 &&
+        data.packageName is string && data.packageName.size() <= 100 &&
+        data.packagePrice is string && data.packagePrice.size() <= 20 &&
+        data.details is string && data.details.size() <= 5000 &&
+        data.createdAt == request.time;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.clientId == request.auth.uid);
+      allow delete: if isAdmin();
+      allow create: if isValidInquiry(incoming());
+    }
+
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+
+    function isValidChatThread(data) {
+      return data.keys().hasAll(['clientId', 'clientName', 'clientEmail', 'updatedAt']) &&
+             data.size() == 4 &&
+             data.clientId is string && data.clientId == request.auth.uid &&
+             data.clientName is string && data.clientName.size() <= 100 &&
+             data.clientEmail is string && data.clientEmail.size() <= 200 &&
+             data.clientEmail == request.auth.token.email &&
+             data.updatedAt == request.time;
+    }
+
+    match /chats/{chatId} {
+      allow read: if isAdmin() || (isSignedIn() && chatId == request.auth.uid);
+      allow create: if isSignedIn() && chatId == request.auth.uid && isValidChatThread(incoming());
+      allow update: if (isAdmin() || (isSignedIn() && chatId == request.auth.uid)) && 
+                       incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']) &&
+                       incoming().updatedAt == request.time;
+
+      function isValidChatMessage(data) {
+        return data.keys().hasAll(['text', 'senderId', 'senderRole', 'createdAt']) &&
+               data.size() == 4 &&
+               data.text is string && data.text.size() > 0 && data.text.size() <= 2000 &&
+               data.senderId is string && data.senderId == request.auth.uid &&
+               data.senderRole is string && (data.senderRole == 'admin' || data.senderRole == 'client') &&
+               data.createdAt == request.time;
+      }
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isSignedIn() && chatId == request.auth.uid);
+        allow create: if (isAdmin() || (isSignedIn() && chatId == request.auth.uid)) && 
+                         isValidChatMessage(incoming()) && 
+                         (incoming().senderRole == (isAdmin() ? 'admin' : 'client'));
+      }
+    }
+  }
+}
